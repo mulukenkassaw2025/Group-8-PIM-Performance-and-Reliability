@@ -5,3 +5,27 @@
 ?? documentation/
 ?? package.json
 ?? tests/
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+
+# Generated test results
+results/*
+!results/.gitkeep
