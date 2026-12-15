@@ -1,47 +1,23 @@
+// TC-EMP-01..07   run: k6 run -e RUN_ID=a01 -e PROFILE=concurrent tests/add-employee/add-employee-test.js
+import { makePlan } from '../../lib/profiles.js';
+import { requireRunId } from '../../lib/config.js';
+import { buildSummary } from '../../lib/summary.js';
+import { ensureSession, addEmployeeFlow, duplicateFlow, seedDuplicateTarget, think, INTEGRITY_THRESHOLDS } from '../../lib/flows.js';
 
-import http from 'k6/http';
-import { check, sleep, fail } from 'k6';
-import { Counter } from 'k6/metrics';
-import { BASE_URL } from '../../config/config.js';
+requireRunId();
+const PROFILE = __ENV.PROFILE || 'baseline';
+const plan = makePlan('add_employee', PROFILE, { thresholds: INTEGRITY_THRESHOLDS });
+export const options = plan.options;
 
-const createdEmployees = new Counter('employees_created');
-
-const CREATE_PATH = __ENV.EMPLOYEE_CREATE_PATH;
-
-export const options = {
-  scenarios: {
-    employee_registration: {
-      executor: 'ramping-vus',
-      startVUs: 0,
-      stages: [
-        { duration: '30s', target: 5 },
-        { duration: '1m', target: 5 },
-        { duration: '30s', target: 0 },
-      ],
-    },
-  },
-  thresholds: {
-    http_req_failed: ['rate<0.01'],
-    'http_req_duration{module:add_employee}': [
-      'p(95)<3000',
-    ],
-  },
-};
-
-export default function () {
-  if (!CREATE_PATH) {
-    fail('Set EMPLOYEE_CREATE_PATH after inspecting OrangeHRM.');
-  }
-
-  // TODO: Add the verified authentication/session handling.
-  // TODO: Add the verified CSRF token handling.
-  // TODO: Replace this placeholder with OrangeHRM's actual
-  // employee creation request and payload.
-
-  const employeeNumber =
-    `PIM-${__VU}-${__ITER}-${Date.now()}`;
-
-  console.log(`Prepared unique employee ID: ${employeeNumber}`);
-
-  sleep(1);
+export function setup() {
+  return PROFILE === 'duplicate' ? seedDuplicateTarget() : null;
 }
+
+export default function (target) {
+  const tags = { phase: plan.phase() };
+  if (!ensureSession(tags)) { think(1); return; }
+  if (PROFILE === 'duplicate') duplicateFlow(target, tags); else addEmployeeFlow(tags);
+  think(2, PROFILE === 'endurance' ? 5 : 2);
+}
+
+export const handleSummary = buildSummary(`add_employee_${PROFILE}_${__ENV.RUN_ID}`);
