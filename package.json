@@ -6,6 +6,8 @@
   "scripts": {
     "test:login": "k6 run tests/login/login-test.js",
     "test:add-employee": "k6 run tests/add-employee/add-employee-test.js",
-    "test:employee-list": "k6 run tests/employee-list/employee-list-test.js"
+    "test:employee-list": "k6 run tests/employee-list/employee-list-test.js",
+    "test:integrated": "k6 run tests/integrated.js",
+    "test:login-browser": "k6 run tests/login/login_browser.js"
   }
 }
