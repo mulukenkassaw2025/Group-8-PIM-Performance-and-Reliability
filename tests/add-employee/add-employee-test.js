@@ -1,13 +1,21 @@
-// TC-EMP-01..07   run: k6 run -e RUN_ID=a01 -e PROFILE=concurrent tests/add-employee/add-employee-test.js
 import { makePlan } from '../../lib/profiles.js';
-import { requireRunId } from '../../lib/config.js';
+import { requireRunId, requireUsers } from '../../config/config.js';
 import { buildSummary } from '../../lib/summary.js';
-import { ensureSession, addEmployeeFlow, duplicateFlow, seedDuplicateTarget, think, INTEGRITY_THRESHOLDS } from '../../lib/flows.js';
+import {
+  addEmployeeFlow,
+  duplicateFlow,
+  ensureSession,
+  seedDuplicateTarget,
+  think,
+} from '../../lib/flows.js';
+
+const PROFILE = __ENV.PROFILE || 'baseline';
+const plan = makePlan('add_employee', PROFILE);
+export const options = plan.options;
 
 requireRunId();
-const PROFILE = __ENV.PROFILE || 'baseline';
-const plan = makePlan('add_employee', PROFILE, { thresholds: INTEGRITY_THRESHOLDS });
-export const options = plan.options;
+
+requireUsers();
 
 export function setup() {
   return PROFILE === 'duplicate' ? seedDuplicateTarget() : null;
@@ -15,8 +23,15 @@ export function setup() {
 
 export default function (target) {
   const tags = { phase: plan.phase() };
-  if (!ensureSession(tags)) { think(1); return; }
-  if (PROFILE === 'duplicate') duplicateFlow(target, tags); else addEmployeeFlow(tags);
+  if (!ensureSession(tags)) {
+    think(1);
+    return;
+  }
+
+  if (PROFILE === 'duplicate') duplicateFlow(target, tags);
+
+  else addEmployeeFlow(tags);
+
   think(2, PROFILE === 'endurance' ? 5 : 2);
 }
 

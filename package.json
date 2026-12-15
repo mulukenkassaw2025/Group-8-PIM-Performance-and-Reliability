@@ -4,10 +4,11 @@
   "private": true,
   "description": "OrangeHRM PIM performance and reliability testing using Grafana k6",
   "scripts": {
-    "test:login": "k6 run tests/login/login-test.js",
-    "test:add-employee": "k6 run tests/add-employee/add-employee-test.js",
-    "test:employee-list": "k6 run tests/employee-list/employee-list-test.js",
-    "test:integrated": "k6 run tests/integrated.js",
-    "test:login-browser": "k6 run tests/login/login_browser.js"
+    "test:login": "node scripts/run-k6.js tests/login/login-test.js",
+    "test:add-employee": "node scripts/run-k6.js tests/add-employee/add-employee-test.js",
+    "test:employee-list": "node scripts/run-k6.js tests/employee-list/employee-list-test.js",
+    "test:login:cloud": "node scripts/run-k6.js tests/login/login-test.js --cloud",
+    "test:add-employee:cloud": "node scripts/run-k6.js tests/add-employee/add-employee-test.js --cloud",
+    "test:employee-list:cloud": "node scripts/run-k6.js tests/employee-list/employee-list-test.js --cloud"
   }
 }

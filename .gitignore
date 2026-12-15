@@ -28,4 +28,4 @@ desktop.ini
 
 # Generated test results
 results/*
-!results/.gitkeep
+!results/.keep
