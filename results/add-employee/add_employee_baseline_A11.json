@@ -1,0 +1,329 @@
+{
+  "root_group": {
+    "checks": [
+      {
+        "name": "login page loaded",
+        "path": "::login page loaded",
+        "id": "48d04fcf2baad687654fe0d077eb13c0",
+        "passes": 28,
+        "fails": 0
+      },
+      {
+        "fails": 0,
+        "name": "login page includes CSRF token",
+        "path": "::login page includes CSRF token",
+        "id": "71f6e5b7185931316200fdbb1645264d",
+        "passes": 28
+      },
+      {
+        "name": "valid login reaches dashboard",
+        "path": "::valid login reaches dashboard",
+        "id": "bc465dc439fd4f5c1371a4face3af108",
+        "passes": 28,
+        "fails": 0
+      },
+      {
+        "path": "::employee creation request succeeds",
+        "id": "ebe2db01c08e1c161c70ee3e5045d064",
+        "passes": 28,
+        "fails": 0,
+        "name": "employee creation request succeeds"
+      },
+      {
+        "name": "employee creation returns an employee number",
+        "path": "::employee creation returns an employee number",
+        "id": "20efd09b56268270d75921de085c277d",
+        "passes": 28,
+        "fails": 0
+      },
+      {
+        "name": "employee creation returns the requested ID",
+        "path": "::employee creation returns the requested ID",
+        "id": "743e4be4fdf6f522129307344edad0d0",
+        "passes": 28,
+        "fails": 0
+      },
+      {
+        "name": "created employee is persisted with the same ID",
+        "path": "::created employee is persisted with the same ID",
+        "id": "504143aafcb2d6a5231b1ff1dfd0d44e",
+        "passes": 28,
+        "fails": 0
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": true,
+    "isStdErrTTY": true,
+    "testRunDurationMs": 121065.3548
+  },
+  "metrics": {
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 167
+      },
+      "thresholds": {
+        "rate<0.05": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "http_req_receiving": {
+      "contains": "time",
+      "values": {
+        "avg": 2.7811892215568856,
+        "min": 0,
+        "med": 1.0141,
+        "max": 16.0386,
+        "p(90)": 8.955700000000006,
+        "p(95)": 12.452049999999996
+      },
+      "type": "trend"
+    },
+    "employees_persisted": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 28,
+        "rate": 0.2312800391677372
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 28,
+        "rate": 0.2312800391677372
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 4323.678828571428,
+        "min": 3994.5719,
+        "med": 4322.5298999999995,
+        "max": 4836.9787,
+        "p(90)": 4639.453210000001,
+        "p(95)": 4727.614654999999
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 383.7250227544908,
+        "min": 233.7297,
+        "med": 329.3745,
+        "max": 1212.6516,
+        "p(90)": 609.24622,
+        "p(95)": 613.28847
+      },
+      "thresholds": {
+        "p(95)<8000": {
+          "ok": true
+        }
+      }
+    },
+    "data_sent": {
+      "values": {
+        "count": 52193,
+        "rate": 431.114253010061
+      },
+      "type": "counter",
+      "contains": "data"
+    },
+    "http_req_duration{expected_response:true}": {
+      "values": {
+        "min": 233.7297,
+        "med": 329.3745,
+        "max": 1212.6516,
+        "p(90)": 609.24622,
+        "p(95)": 613.28847,
+        "avg": 383.7250227544908
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_connecting": {
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 204.197,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 1.8400191616766468,
+        "min": 0
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 2.1799844311377243,
+        "min": 0,
+        "med": 0,
+        "max": 246.6565,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_duration{module:add_employee}": {
+      "thresholds": {
+        "p(95)<4000": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 325.8698,
+        "max": 1212.6516,
+        "p(90)": 608.4227000000001,
+        "p(95)": 613.335885,
+        "avg": 381.63859329268274,
+        "min": 233.7297
+      }
+    },
+    "http_req_waiting": {
+      "contains": "time",
+      "values": {
+        "p(95)": 612.17304,
+        "avg": 380.85521497005993,
+        "min": 226.8114,
+        "med": 325.0366,
+        "max": 1209.051,
+        "p(90)": 605.25286
+      },
+      "type": "trend"
+    },
+    "employees_missing": {
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "integrity_failures": {
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "count": 0
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 167,
+        "rate": 1.3794202336075754
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 625.119,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 5.069648502994012,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 1,
+        "max": 1,
+        "value": 1
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 196,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 477765,
+        "rate": 3946.339568320499
+      }
+    },
+    "employees_created": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 28,
+        "rate": 0.2312800391677372
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.7115499999999998,
+        "avg": 0.0886185628742515,
+        "min": 0,
+        "med": 0,
+        "max": 0.8573,
+        "p(90)": 0.5991400000000001
+      }
+    }
+  },
+  "setup_data": null
+}
