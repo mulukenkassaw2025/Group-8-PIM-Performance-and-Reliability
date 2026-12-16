@@ -1,0 +1,929 @@
+{
+  "root_group": {
+    "checks": [
+      {
+        "passes": 31,
+        "fails": 0,
+        "name": "login page loaded",
+        "path": "::login page loaded",
+        "id": "48d04fcf2baad687654fe0d077eb13c0"
+      },
+      {
+        "id": "71f6e5b7185931316200fdbb1645264d",
+        "passes": 31,
+        "fails": 0,
+        "name": "login page includes CSRF token",
+        "path": "::login page includes CSRF token"
+      },
+      {
+        "name": "valid login reaches dashboard",
+        "path": "::valid login reaches dashboard",
+        "id": "bc465dc439fd4f5c1371a4face3af108",
+        "passes": 31,
+        "fails": 0
+      },
+      {
+        "name": "employee list request succeeds",
+        "path": "::employee list request succeeds",
+        "id": "7e8a659813082abac89fbc88466948a5",
+        "passes": 31,
+        "fails": 0
+      },
+      {
+        "path": "::employee list has records",
+        "id": "78f7721b8cf17700a64b8c66bf9fb61f",
+        "passes": 31,
+        "fails": 0,
+        "name": "employee list has records"
+      },
+      {
+        "name": "employee list records have IDs",
+        "path": "::employee list records have IDs",
+        "id": "e49cb1a4ae05dd4c5b3b5e575a129f0b",
+        "passes": 31,
+        "fails": 0
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "setup",
+        "path": "::setup",
+        "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+        "groups": [],
+        "checks": [
+          {
+            "name": "login page loaded",
+            "path": "::setup::login page loaded",
+            "id": "838f5c9eaca58509ad536c0a96cc4257",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "passes": 1,
+            "fails": 0,
+            "name": "login page includes CSRF token",
+            "path": "::setup::login page includes CSRF token",
+            "id": "30b844c47682451ed3ec5767370b0232"
+          },
+          {
+            "id": "e715eeeecdccf470b1b6c07d06a4afa5",
+            "passes": 1,
+            "fails": 0,
+            "name": "valid login reaches dashboard",
+            "path": "::setup::valid login reaches dashboard"
+          },
+          {
+            "name": "setup employee list is available",
+            "path": "::setup::setup employee list is available",
+            "id": "8d35eb2c5789b3e8f721e6c5ad5f6b13",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "path": "::setup::setup employee list contains records",
+            "id": "f9d9c4cc59fa6153c68c280806502cdd",
+            "passes": 1,
+            "fails": 0,
+            "name": "setup employee list contains records"
+          }
+        ]
+      }
+    ]
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": true,
+    "isStdErrTTY": true,
+    "testRunDurationMs": 122907.3694
+  },
+  "metrics": {
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 3890.011051612904,
+        "min": 2719.0803,
+        "med": 3072.3026,
+        "max": 12988.2217,
+        "p(90)": 6412.3162,
+        "p(95)": 8029.8313
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 158,
+        "rate": 1.2855209640505088
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "avg": 5.839776582278481,
+        "min": 0,
+        "med": 0,
+        "max": 398.2253,
+        "p(90)": 0
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 575.1987272151902,
+        "min": 234.0933,
+        "med": 456.02045,
+        "max": 4170.2054,
+        "p(90)": 884.6437500000001,
+        "p(95)": 1495.5953450000002
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 940207,
+        "rate": 7649.7203104242835
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 191,
+        "fails": 0,
+        "rate": 1
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 158
+      },
+      "thresholds": {
+        "rate<0.05": {
+          "ok": true
+        }
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 0.9982,
+        "p(90)": 0.5118900000000001,
+        "p(95)": 0.54011,
+        "avg": 0.11709177215189877,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 49551,
+        "rate": 403.1572739852327
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 31,
+        "rate": 0.25222246763016315
+      }
+    },
+    "http_req_connecting": {
+      "values": {
+        "avg": 2.6026791139240504,
+        "min": 0,
+        "med": 0,
+        "max": 150.0014,
+        "p(90)": 0,
+        "p(95)": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration": {
+      "values": {
+        "med": 456.28445,
+        "max": 4170.2054,
+        "p(90)": 885.09532,
+        "p(95)": 1495.5953450000002,
+        "avg": 575.3505518987344,
+        "min": 234.0933
+      },
+      "thresholds": {
+        "p(95)<8000": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "max": 0.5658,
+        "p(90)": 0,
+        "p(95)": 0.5159300000000001,
+        "avg": 0.034732911392405065
+      }
+    },
+    "http_req_tls_handshaking": {
+      "values": {
+        "max": 155.1725,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 2.648164556962025,
+        "min": 0,
+        "med": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 575.3505518987344,
+        "min": 234.0933,
+        "med": 456.28445,
+        "max": 4170.2054,
+        "p(90)": 885.09532,
+        "p(95)": 1495.5953450000002
+      }
+    },
+    "http_req_duration{module:employee_list}": {
+      "contains": "time",
+      "values": {
+        "min": 234.0933,
+        "med": 458.8149,
+        "max": 4170.2054,
+        "p(90)": 889.2837,
+        "p(95)": 1505.80215,
+        "avg": 581.246871523179
+      },
+      "thresholds": {
+        "p(95)<6000": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    }
+  },
+  "setup_data": {
+    "total": 1464,
+    "filters": [],
+    "seeds": [
+      {
+        "empNumber": 97,
+        "employeeId": null,
+        "firstName": "Rahul",
+        "lastName": "Das"
+      },
+      {
+        "empNumber": 98,
+        "employeeId": null,
+        "firstName": "Rahul",
+        "lastName": "Das"
+      },
+      {
+        "empNumber": 325,
+        "employeeId": null,
+        "firstName": "Blanka",
+        "lastName": "TC24Ln7216a"
+      },
+      {
+        "empNumber": 326,
+        "employeeId": null,
+        "firstName": "Blankb",
+        "lastName": "TC24Ln7216b"
+      },
+      {
+        "lastName": "Mish",
+        "empNumber": 335,
+        "employeeId": null,
+        "firstName": "Pall"
+      },
+      {
+        "empNumber": 1,
+        "employeeId": "0001",
+        "firstName": "Orange",
+        "lastName": "Test"
+      },
+      {
+        "employeeId": "0007",
+        "firstName": "Peter",
+        "lastName": "Anderson",
+        "empNumber": 3
+      },
+      {
+        "employeeId": "0034",
+        "firstName": "Russel",
+        "lastName": "Hamilton",
+        "empNumber": 9
+      },
+      {
+        "employeeId": "0039",
+        "firstName": "Timothy",
+        "lastName": "Amiano",
+        "empNumber": 95
+      },
+      {
+        "employeeId": "00392",
+        "firstName": "Charlotte",
+        "lastName": "Smith",
+        "empNumber": 107
+      },
+      {
+        "employeeId": "0042",
+        "firstName": "Rebecca",
+        "lastName": "Harmony",
+        "empNumber": 11
+      },
+      {
+        "lastName": "Shaheen",
+        "empNumber": 22,
+        "employeeId": "0087",
+        "firstName": "Sania"
+      },
+      {
+        "employeeId": "0103",
+        "firstName": "Sara",
+        "lastName": "Tencrady",
+        "empNumber": 26
+      },
+      {
+        "empNumber": 116,
+        "employeeId": "01715",
+        "firstName": "Amelia",
+        "lastName": "Brown"
+      },
+      {
+        "empNumber": 37,
+        "employeeId": "0247",
+        "firstName": "Rahul",
+        "lastName": "Patil"
+      },
+      {
+        "empNumber": 39,
+        "employeeId": "0249",
+        "firstName": "Virat",
+        "lastName": "Kohli"
+      },
+      {
+        "empNumber": 50,
+        "employeeId": "0259",
+        "firstName": "zlnudvgazrzlnudvgazr",
+        "lastName": "smzocpbvswsmzocpbvsw"
+      },
+      {
+        "empNumber": 52,
+        "employeeId": "0261",
+        "firstName": "rkbqaoxdhzrkbqaoxdhz",
+        "lastName": "lszuvmchnilszuvmchni"
+      },
+      {
+        "lastName": "zguczzwxfazguczzwxfa",
+        "empNumber": 55,
+        "employeeId": "0264",
+        "firstName": "njycvonotxnjycvonotx"
+      },
+      {
+        "empNumber": 58,
+        "employeeId": "0266",
+        "firstName": "savi",
+        "lastName": "g"
+      },
+      {
+        "empNumber": 61,
+        "employeeId": "0270",
+        "firstName": "savi",
+        "lastName": "n"
+      },
+      {
+        "empNumber": 62,
+        "employeeId": "0271",
+        "firstName": "savi",
+        "lastName": "n"
+      },
+      {
+        "lastName": "Sri",
+        "empNumber": 64,
+        "employeeId": "0273",
+        "firstName": "Urvi"
+      },
+      {
+        "empNumber": 65,
+        "employeeId": "0274",
+        "firstName": "Urvi",
+        "lastName": "Sri"
+      },
+      {
+        "employeeId": "0277",
+        "firstName": "Ranga",
+        "lastName": "Akunuri",
+        "empNumber": 69
+      },
+      {
+        "lastName": "hzzdyzwxmwhzzdyzwxmw",
+        "empNumber": 70,
+        "employeeId": "0279",
+        "firstName": "uehwadquzwuehwadquzw"
+      },
+      {
+        "empNumber": 71,
+        "employeeId": "0280",
+        "firstName": "Urvi",
+        "lastName": "Sri"
+      },
+      {
+        "firstName": "Urvi",
+        "lastName": "Sri",
+        "empNumber": 72,
+        "employeeId": "0281"
+      },
+      {
+        "empNumber": 75,
+        "employeeId": "0284",
+        "firstName": "Urvi",
+        "lastName": "Sri"
+      },
+      {
+        "empNumber": 76,
+        "employeeId": "0285",
+        "firstName": "Urvi",
+        "lastName": "Sri"
+      },
+      {
+        "empNumber": 80,
+        "employeeId": "0289",
+        "firstName": "savi",
+        "lastName": "n"
+      },
+      {
+        "firstName": "dhbrukkuzldhbrukkuzl",
+        "lastName": "ibuvlwtfsfibuvlwtfsf",
+        "empNumber": 81,
+        "employeeId": "0290"
+      },
+      {
+        "empNumber": 82,
+        "employeeId": "0291029900",
+        "firstName": "savina",
+        "lastName": "dulvin"
+      },
+      {
+        "empNumber": 83,
+        "employeeId": "0292",
+        "firstName": "bmrtahvwhibmrtahvwhi",
+        "lastName": "hbfqkhjfqbhbfqkhjfqb"
+      },
+      {
+        "empNumber": 84,
+        "employeeId": "0293029900",
+        "firstName": "savina",
+        "lastName": "dulvin"
+      },
+      {
+        "employeeId": "0294",
+        "firstName": "DHINA",
+        "lastName": "P",
+        "empNumber": 85
+      },
+      {
+        "employeeId": "0295",
+        "firstName": "99N75",
+        "lastName": "5TlV",
+        "empNumber": 86
+      },
+      {
+        "empNumber": 91,
+        "employeeId": "0300",
+        "firstName": "Sagar",
+        "lastName": "hgfkag"
+      },
+      {
+        "empNumber": 92,
+        "employeeId": "0301",
+        "firstName": "Nalim",
+        "lastName": "R P"
+      },
+      {
+        "lastName": "selvam",
+        "empNumber": 88,
+        "employeeId": "0303",
+        "firstName": "joker"
+      },
+      {
+        "empNumber": 89,
+        "employeeId": "0303",
+        "firstName": "siva",
+        "lastName": "selvi"
+      },
+      {
+        "empNumber": 90,
+        "employeeId": "0303",
+        "firstName": "bala",
+        "lastName": "ravi"
+      },
+      {
+        "empNumber": 94,
+        "employeeId": "0303029900",
+        "firstName": "savina",
+        "lastName": "dulvin"
+      },
+      {
+        "empNumber": 96,
+        "employeeId": "0304",
+        "firstName": "Rahul",
+        "lastName": "Das"
+      },
+      {
+        "empNumber": 106,
+        "employeeId": "0308",
+        "firstName": "murugan",
+        "lastName": "thiru"
+      },
+      {
+        "employeeId": "0310",
+        "firstName": "sww",
+        "lastName": "test",
+        "empNumber": 102
+      },
+      {
+        "empNumber": 103,
+        "employeeId": "0311",
+        "firstName": "yqlluQZYFR",
+        "lastName": "yaTQBtZgLf"
+      },
+      {
+        "firstName": "A8DCo",
+        "lastName": "010Z",
+        "empNumber": 104,
+        "employeeId": "0312"
+      },
+      {
+        "employeeId": "0313",
+        "firstName": "sww",
+        "lastName": "test",
+        "empNumber": 105
+      },
+      {
+        "lastName": "SmithSmith",
+        "empNumber": 108,
+        "employeeId": "0315",
+        "firstName": "JoyToy"
+      },
+      {
+        "empNumber": 109,
+        "employeeId": "0315b",
+        "firstName": "Rosanna",
+        "lastName": "Pagac"
+      },
+      {
+        "employeeId": "0315hh",
+        "firstName": "hh",
+        "lastName": "hh",
+        "empNumber": 135
+      },
+      {
+        "employeeId": "0317",
+        "firstName": "Joy",
+        "lastName": "Smith",
+        "empNumber": 110
+      },
+      {
+        "empNumber": 111,
+        "employeeId": "0318",
+        "firstName": "Tristan",
+        "lastName": "L"
+      },
+      {
+        "firstName": "sree",
+        "lastName": "latha",
+        "empNumber": 112,
+        "employeeId": "0319"
+      },
+      {
+        "firstName": "Charles",
+        "lastName": "Carter",
+        "empNumber": 113,
+        "employeeId": "0320"
+      },
+      {
+        "employeeId": "0321",
+        "firstName": "Joy",
+        "lastName": "Smith",
+        "empNumber": 114
+      },
+      {
+        "empNumber": 115,
+        "employeeId": "0322",
+        "firstName": "Joy",
+        "lastName": "Smith"
+      },
+      {
+        "lastName": "Smith",
+        "empNumber": 117,
+        "employeeId": "0323",
+        "firstName": "Joy"
+      },
+      {
+        "empNumber": 131,
+        "employeeId": "0335",
+        "firstName": "Joy",
+        "lastName": "Smith"
+      },
+      {
+        "empNumber": 138,
+        "employeeId": "0342",
+        "firstName": "Joy",
+        "lastName": "Smith"
+      },
+      {
+        "lastName": "Smith",
+        "empNumber": 154,
+        "employeeId": "0359",
+        "firstName": "Joy"
+      },
+      {
+        "empNumber": 155,
+        "employeeId": "0360",
+        "firstName": "aniket",
+        "lastName": "t"
+      },
+      {
+        "empNumber": 156,
+        "employeeId": "0361",
+        "firstName": "Joseph",
+        "lastName": "Evans"
+      },
+      {
+        "empNumber": 158,
+        "employeeId": "0363",
+        "firstName": "Christopher",
+        "lastName": "Mcmillan"
+      },
+      {
+        "empNumber": 159,
+        "employeeId": "0364",
+        "firstName": "Joy",
+        "lastName": "Smith"
+      },
+      {
+        "empNumber": 160,
+        "employeeId": "0365",
+        "firstName": "James",
+        "lastName": "Butler"
+      },
+      {
+        "firstName": "Radha",
+        "lastName": "Gupta",
+        "empNumber": 161,
+        "employeeId": "0366"
+      },
+      {
+        "empNumber": 162,
+        "employeeId": "03660447",
+        "firstName": "Shivaduth",
+        "lastName": "Thampi"
+      },
+      {
+        "lastName": "Tyson",
+        "empNumber": 163,
+        "employeeId": "0367",
+        "firstName": "Ash"
+      },
+      {
+        "empNumber": 165,
+        "employeeId": "0367010",
+        "firstName": "Jobin",
+        "lastName": "Sam"
+      },
+      {
+        "empNumber": 164,
+        "employeeId": "03671",
+        "firstName": "Sharath",
+        "lastName": "Thampi"
+      },
+      {
+        "empNumber": 166,
+        "employeeId": "03694567",
+        "firstName": "Thomas",
+        "lastName": "Benny"
+      },
+      {
+        "firstName": "John123",
+        "lastName": "Doe456",
+        "empNumber": 180,
+        "employeeId": "0381"
+      },
+      {
+        "empNumber": 182,
+        "employeeId": "0382",
+        "firstName": "San",
+        "lastName": "Na"
+      },
+      {
+        "empNumber": 181,
+        "employeeId": "0382600",
+        "firstName": "Pooja",
+        "lastName": "Tester184"
+      },
+      {
+        "empNumber": 188,
+        "employeeId": "0389",
+        "firstName": "John123",
+        "lastName": "Doe456"
+      },
+      {
+        "employeeId": "0392",
+        "firstName": "Lol",
+        "lastName": "Cvbj",
+        "empNumber": 191
+      },
+      {
+        "empNumber": 194,
+        "employeeId": "0395",
+        "firstName": "Q",
+        "lastName": "O'Neil-Łukasz#"
+      },
+      {
+        "empNumber": 195,
+        "employeeId": "0396",
+        "firstName": "Jordan",
+        "lastName": "Hired173920"
+      },
+      {
+        "empNumber": 315,
+        "employeeId": "0399",
+        "firstName": "Piyush",
+        "lastName": "Londhe"
+      },
+      {
+        "empNumber": 333,
+        "employeeId": "0400",
+        "firstName": "Piyush",
+        "lastName": "Londhe"
+      },
+      {
+        "empNumber": 202,
+        "employeeId": "0402",
+        "firstName": "Zoë O'Brien-Łukasz",
+        "lastName": "EdgeTest"
+      },
+      {
+        "empNumber": 215,
+        "employeeId": "0415600",
+        "firstName": "Pooja",
+        "lastName": "Tester2232"
+      },
+      {
+        "empNumber": 221,
+        "employeeId": "0422",
+        "firstName": "Hanna",
+        "lastName": "Hetman_8bdfe322"
+      },
+      {
+        "empNumber": 229,
+        "employeeId": "0429",
+        "firstName": "Selenium",
+        "lastName": "Tester"
+      },
+      {
+        "employeeId": "0433",
+        "firstName": "Shameer",
+        "lastName": "Basha",
+        "empNumber": 233
+      },
+      {
+        "empNumber": 242,
+        "employeeId": "0442",
+        "firstName": "Tc42Fn1216",
+        "lastName": "Tc42Ln1216"
+      },
+      {
+        "empNumber": 246,
+        "employeeId": "0447",
+        "firstName": "Hanna",
+        "lastName": "Hetman_4af3f948"
+      },
+      {
+        "firstName": "TC45First7741",
+        "lastName": "TC45Last7741",
+        "empNumber": 252,
+        "employeeId": "0452"
+      },
+      {
+        "empNumber": 260,
+        "employeeId": "0461",
+        "firstName": "Selenium",
+        "lastName": "Tester"
+      },
+      {
+        "empNumber": 270,
+        "employeeId": "0471",
+        "firstName": "Zoë O'Brien-Łukasz",
+        "lastName": "Pad"
+      },
+      {
+        "empNumber": 275,
+        "employeeId": "0473",
+        "firstName": "Dirtest1216x",
+        "lastName": "Tester1216x"
+      },
+      {
+        "empNumber": 273,
+        "employeeId": "0474",
+        "firstName": "Hanna",
+        "lastName": "Hetman_c894f798"
+      },
+      {
+        "lastName": "Tester",
+        "empNumber": 283,
+        "employeeId": "0484",
+        "firstName": "Selenium"
+      },
+      {
+        "employeeId": "0486600",
+        "firstName": "Pooja",
+        "lastName": "Tester1672",
+        "empNumber": 285
+      },
+      {
+        "empNumber": 293,
+        "employeeId": "0493",
+        "firstName": "Zoë O'Brien-Łukasz",
+        "lastName": "TC18Edge1216z"
+      },
+      {
+        "employeeId": "0495",
+        "firstName": "RAMA",
+        "lastName": "REDDY",
+        "empNumber": 294
+      },
+      {
+        "empNumber": 295,
+        "employeeId": "0496",
+        "firstName": "Tc40Ann",
+        "lastName": "Resub7419"
+      },
+      {
+        "firstName": "Test",
+        "lastName": "Employee",
+        "empNumber": 303,
+        "employeeId": "0504"
+      }
+    ]
+  }
+}
