@@ -1,193 +1,129 @@
 # PIM Performance and Reliability Test Execution Report
 
-## 1. Test Scope
+## 1. Scope and Execution Status
 
-The testing validates the performance and reliability of the OrangeHRM PIM module:
+This report covers the k6 cloud commands listed in [`explanation.md`](./explanation.md):
 
-- Login and authentication
-- Employee creation and persistence
-- Employee-list retrieval
-- Search, filtering, and pagination behavior
-- Baseline, concurrent, stress, endurance, and recovery workloads
+- Login: baseline, concurrent, invalid, recovery, endurance, and stress
+- Add Employee: baseline, concurrent, duplicate, integrity, endurance, stress, and recovery
+- Employee List: baseline, search, filter, pagination, recovery, endurance, and stress
 
-The test suite is implemented with k6 JavaScript. Workloads and thresholds are defined in
-`lib/profiles.js`. Shared request behavior is implemented in `lib/auth.js` and `lib/flows.js`.
+All 20 listed command executions are recorded as completed. Detailed JSON summaries are available in
+`results/login/` for the six Login profiles. Add Employee and Employee List metric summaries are not
+present in the current workspace, so their execution is recorded but their measured outcomes cannot
+be independently tabulated here.
 
-## 2. Workload Profiles
+The command list does not include a browser-based Login test.
 
-| Profile | Purpose | Load behavior |
-|---|---|---|
-| Baseline | Establish expected response-time and reliability behavior | One VU for approximately two minutes |
-| Concurrent | Exercise multiple authenticated users | Five VUs with ramping |
-| Search | Measure employee search under load | Ten VUs with ramping |
-| Filter | Measure employee filtering under load | Ten VUs with ramping |
-| Pagination | Measure retrieval of paged employee records | Twenty VUs with ramping |
-| Endurance | Detect degradation over a longer period | Ten or fewer VUs for approximately thirty minutes |
-| Stress | Identify the saturation point | 10, 20, 40, 60, and 80 VUs |
-| Recovery | Observe return to normal after a peak | Base load, peak load, then reduced load |
+## 2. Current Workload Profiles and Thresholds
 
-The current stress profile uses five-minute hold periods for each VU step. However, `abortOnFail`
-can stop the test before later steps are reached when HTTP failures or checks cross their thresholds.
+The profile settings below reflect `lib/profiles.js`. Standard-profile durations include the ramp
+period. Stress and recovery durations are the sum of their configured stages.
 
-## 3. Measured Results
+### 2.1 Login
 
-The stored JSON summaries in `results/` are not a complete baseline for every scenario. They contain
-the runs available at the time of documentation.
+| Profile | Workload | Duration | Module p95 target |
+|---|---|---:|---:|
+| Baseline | 1 VU | 2 min | < 3000 ms |
+| Concurrent | 5 VUs; 30 s ramp | 3 min | < 1500 ms |
+| Invalid | 5 VUs; 30 s ramp | 3 min | < 1500 ms |
+| Endurance | 10 VUs; 2 min ramp | 15 min | < 2000 ms |
+| Stress | 2, 4, 8, 16 VUs; 1 min ramp + 2 min hold per step | 12 min | < 5000 ms |
+| Recovery | 5 → 20 → 5 VUs | 14 min, 1 s | < 1500 ms during recovery |
 
-### 3.1 Login
+### 2.2 Add Employee
 
-Stored run: `results/login_baseline.json`
+| Profile | Workload | Duration | Module p95 target |
+|---|---|---:|---:|
+| Baseline | 1 VU | 2 min | < 4000 ms |
+| Concurrent | 5 VUs; 30 s ramp | 3 min | < 2500 ms |
+| Duplicate | 5 VUs; 30 s ramp | 3 min | < 2000 ms |
+| Integrity | 10 VUs; 1 min ramp | 5 min | < 3000 ms |
+| Endurance | 5 VUs; 2 min ramp | 15 min | < 3000 ms |
+| Stress | 2, 4, 8, 16 VUs; 1 min ramp + 2 min hold per step | 12 min | < 6000 ms |
+| Recovery | 2 → 8 → 2 VUs | 14 min, 1 s | < 3000 ms during recovery |
 
-- Duration: approximately 123 seconds
-- Maximum VUs: 1
-- Completed iterations: 33
-- HTTP requests: 99
-- HTTP failure rate: 0%
-- Check success: 100%
-- Business login success: 100%
-- Average request duration: 904.86 ms
-- Median request duration: 774.48 ms
-- p95 request duration: 1822.34 ms
-- Maximum request duration: 3483.72 ms
+Add Employee also has `integrity_failures == 0` and `employees_missing == 0` thresholds. These are
+business-data integrity requirements and must be reviewed in the actual run summaries.
 
-The overall HTTP p95 threshold of 8000 ms passed. The login-module threshold of 1500 ms failed
-because the measured p95 was 1822.34 ms.
+### 2.3 Employee List
 
-An earlier login run reported 53 completed iterations, 159 requests, 0% HTTP failures, and 617.54 ms
-login p95. This demonstrates run-to-run variation and confirms the stored result should not be
-presented as a universally stable baseline.
+| Profile | Workload | Duration | Module p95 target |
+|---|---|---:|---:|
+| Baseline | 1 VU | 2 min | < 6000 ms |
+| Search | 10 VUs; 1 min ramp | 5 min | < 1200 ms |
+| Filter | 10 VUs; 1 min ramp | 5 min | < 1200 ms |
+| Pagination | 20 VUs; 3 min ramp | 10 min | < 1500 ms |
+| Endurance | 10 VUs; 2 min ramp | 15 min | < 1200 ms |
+| Stress | 10, 20, 40, 60, 80 VUs; 2 min ramp + 3 min hold per step | 25 min | < 5000 ms |
+| Recovery | 5 → 20 → 5 VUs | 14 min, 1 s | < 1500 ms during recovery |
 
-### 3.2 Employee Creation
+### 2.4 Global Thresholds
 
-Two stored baseline runs were produced.
+The same global thresholds apply across the profiles:
 
-| Run | Duration | Iterations | Created | Persisted | HTTP failure | Check success | Add p95 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| R01 | 62 s | 17 | 9 | 9 | 15.09% | 72.41% | 587.51 ms |
-| a01 | 62 s | 12 | 7 | 6 | 15.00% | 72.73% | 1523.96 ms |
+- `http_req_failed`: rate < 0.05
+- `http_req_duration`: p95 < 8000 ms
+- `checks`: rate > 0.99
 
-Both runs passed the 2000 ms add-employee p95 threshold and passed the overall 8000 ms threshold.
-Both also failed the 5% HTTP-failure threshold and the 99% check-success threshold.
+## 3. Login Results
 
-There were zero `integrity_failures` and zero `employees_missing` in both runs. This means no created
-employee that was checked was reported missing. However, the employee-check pass counts differ
-from the creation counter, so failed creation responses must not be interpreted as persisted records.
+The following values are taken from the saved k6 summaries in `results/login/`. HTTP failure rate
+and check rate passed their global thresholds in all six available Login summaries.
 
-### 3.3 Employee List Baseline
+| Profile | Runtime | Max VUs | Iterations | HTTP requests | HTTP failure rate | Checks | Overall p95 | Module/recovery p95 | Profile threshold |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Baseline | 121.4 s | 1 | 51 | 153 | 0% | 100% | 601.67 ms | 601.67 ms | Pass: < 3000 ms |
+| Concurrent | 180.7 s | 5 | 280 | 840 | 0% | 100% | 1839.59 ms | 1839.59 ms | **Fail: < 1500 ms** |
+| Invalid | 181.8 s | 5 | 411 | 1233 | 0% | 100% | 514.08 ms | 514.08 ms | Pass: < 1500 ms |
+| Endurance | 905.8 s | 10 | 1722 | 5166 | 0% | 100% | 2607.72 ms | 2607.72 ms | **Fail: < 2000 ms** |
+| Recovery | 845.1 s | 20 | 1878 | 5634 | 0% | 100% | 2620.25 ms | 2509.25 ms in recovery phase | **Fail: < 1500 ms** |
+| Stress | 732.2 s | 16 | 1273 | 3819 | 0% | 100% | 2691.30 ms | 2691.30 ms | Pass: < 5000 ms |
 
-Stored run: `results/employee_list_baseline.json`
+The Login baseline, invalid-login, and stress summaries passed their configured profile thresholds.
+Concurrent, endurance, and recovery exceeded their profile-specific p95 targets, although their
+global HTTP failure, check-rate, and 8000 ms p95 thresholds passed. The stress run reached 16 VUs
+without exceeding its p95 target; no breaking point was observed within the tested range.
 
-- Duration: approximately 62 seconds
-- Maximum VUs: 1
-- Completed iterations: 10
-- HTTP requests: 32
-- HTTP failure rate: 15.63%
-- Check success: 62.26%
-- Overall p95: 2671.54 ms
-- Employee-list p95: 1824.42 ms
-- The employee-list threshold of 800 ms failed
+Available Login summaries:
 
-The employee-list setup loaded 343 seed employees, but the stored seed data exposed
-`employeeId: null` for the listed records. This may limit search checks and indicates that the
-test environment or API response shape must be verified before employee-search conclusions are
-made.
+- [`login_baseline.json`](../results/login/login_baseline.json)
+- [`login_concurrent.json`](../results/login/login_concurrent.json)
+- [`login_invalid.json`](../results/login/login_invalid.json)
+- [`login_recovery.json`](../results/login/login_recovery.json)
+- [`login_endurance.json`](../results/login/login_endurance.json)
+- [`login_stress.json`](../results/login/login_stress.json)
 
-### 3.4 Employee List Stress
+## 4. Add Employee and Employee List Results
 
-An observed stress run reached the first reported load stage with 10 VUs, then aborted after
-approximately 62 seconds instead of completing the 25-minute ramp.
+The profile commands are recorded as completed. No corresponding Add Employee or Employee List
+JSON summaries are present in the current workspace, so this report does not assign pass/fail
+outcomes or invent response-time, error-rate, check-rate, or integrity-counter values for them.
 
-At abort:
+For Add Employee, review the run output for:
 
-- HTTP failure rate: 15.56%
-- Check success: 61.78%
-- Employee-list p95: 4586.21 ms
-- Overall p95: 6436.32 ms
-- Completed iterations: 42
-- Interrupted iterations: 10
+- `integrity_failures` equal to zero
+- `employees_missing` equal to zero
+- Successfully created employees verified as persisted
+- Global and profile-specific threshold outcomes
 
-The employee-list p95 and overall p95 thresholds passed, while the 5% HTTP-failure threshold and
-99% check threshold failed. The run reached only the first 10-VU stage because
-`abortOnFail` stopped execution.
+For Employee List, review the run output for:
 
-A separate stored `employee_list_stress.json` summary shows a shorter 11-second setup/run with
-25 requests and passing thresholds. It must not be combined with the aborted 62-second run:
-they have different durations and load evidence.
+- Employee-list, search, filter, and pagination checks for the relevant profiles
+- Global and profile-specific threshold outcomes
+- Employee IDs validated using the employee record number
 
-## 4. Threshold Assessment
+## 5. Assessment and Follow-up
 
-The thresholds correctly detect failures, but they represent acceptance limits rather than complete
-stress-test design:
-
-- `http_req_failed rate<0.05` is a reasonable reliability limit for normal-load profiles.
-- `checks rate>0.99` is a reasonable functional-success limit for normal-load profiles.
-- `p(95)<8000` is a general safety limit and should not replace module-specific limits.
-- `p(95)<1500` for login, `p(95)<2000` for employee creation, and `p(95)<5000` for employee-list
-  stress are module acceptance thresholds.
-- The baseline employee-list threshold of `p(95)<800` may be too strict unless an 800 ms baseline
-  requirement was agreed in advance.
-
-Thresholds should not be raised merely to obtain a pass. They should be derived from a requirements
-document or repeated baseline observations.
-
-## 5. Observed Bottlenecks and Limitations
-
-### 5.1 Observed Evidence
-
-- Employee HTTP failure rates were consistently around 15% in baseline runs.
-- Employee-list check success was around 62% in a baseline run.
-- Employee-list stress failure rose to approximately 15.56% before abort.
-- Login p95 exceeded the 1500 ms module threshold in one stored run.
-- Employee creation p95 remained below 2000 ms in both stored runs.
-- Zero integrity and missing-employee counters were recorded in the employee baseline results.
-
-### 5.2 Limitations
-
-
-- The employee-list baseline seed employee IDs are null in some API responses.
-- The employee creation results contain mixed creation success and HTTP-failure values.
-- Grafana Cloud configuration was not confirmed as producing exported metrics.
-- Recovery and endurance scenarios lack enough usable stored evidence.
-- The available JSON summaries do not capture HTTP status-code distributions.
-
-### 5.3 Likely Investigation Areas
-
-The available evidence is insufficient to name a confirmed bottleneck. The next investigation
-should determine whether failures originate from:
-
-- Application authentication/session handling
-- CSRF or cookie behavior under concurrent requests
-- OrangeHRM PIM API validation
-- Database pool or connection saturation
-- PHP-FPM or container resource limits
-- Reverse-proxy or network limits
-- Test data or API response-shape problems
-
-## 6. Optimization Recommendations
-
-1. Collect Docker logs and application logs during every baseline and stress run.
-2. Record CPU, memory, database connections, and PHP-FPM worker usage at each VU stage.
-3. Add HTTP status-code and failed-response metrics to the test report.
-4. Verify that all employee seed records return usable IDs and required filter fields.
-5. Use separate authenticated accounts for each VU in concurrency profiles.
-6. Keep strict thresholds for login, employee creation, and employee-list baseline profiles.
-7. For stress tests, record all stages without `abortOnFail` and determine the first VU level where
-   failures or p95 degradation occur.
-8. Re-enable `abortOnFail` for recovery and endurance tests if the environment is too unstable to
-   run safely.
-9. Repeat each profile at least three times and report median/p95 behavior across runs.
-10. Establish formal SLO values with stakeholders before changing the 800, 1500, 2000, 5000,
-    or 8000 ms limits.
-
-## 7. Conclusion
-
-The login, employee-creation, and employee-list modules require further repeated validation.
-Login can meet the overall threshold but failed the module p95 in the latest stored baseline.
-Employee creation had acceptable response latency and zero custom integrity counters, but HTTP and
-check-failure thresholds failed. Employee-list testing showed response latency and reliability
-problems, but the test setup and API response shape must be verified before identifying an
-application bottleneck.
-
-The stress-test infrastructure is working because it measures and fails the configured thresholds,
-but the current abort behavior prevents a full saturation analysis. The immediate next step is to
-complete stress-stage evidence and correlate k6 failures with server-side resource and application logs.
+- Login request reliability and functional checks passed in the saved summaries.
+- Login p95 targets failed for concurrent, endurance, and recovery runs and should be investigated
+  rather than treated as passing because the global 8000 ms threshold passed.
+- The Login stress run remained within its configured p95 target through 16 VUs; this only describes
+  the tested range and does not establish capacity above 16 VUs.
+- The shortened 15-minute endurance profiles are tagged as a single `steady` phase by the current
+  implementation. They do not provide distinct first-10-minute and last-10-minute measurements,
+  so endurance drift comparisons cannot be substantiated from phase-tagged metrics.
+- Add Employee and Employee List outcomes require their run summaries before their thresholds or
+  integrity checks can be assessed in this report.
+- Keep the global thresholds unchanged. Do not interpret execution completion alone as a performance
+  pass; evaluate each run against its global, profile-specific, and business-integrity thresholds.
