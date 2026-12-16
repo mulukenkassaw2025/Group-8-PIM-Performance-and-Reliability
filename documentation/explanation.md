@@ -19,5 +19,12 @@
 
 ## Employee List
 
+1. npm run test:employee-list:cloud -- -e PROFILE=baseline
+2. npm run test:employee-list:cloud -- -e PROFILE=search
+3. npm run test:employee-list:cloud -- -e PROFILE=filter
+4. npm run test:employee-list:cloud -- -e PROFILE=pagination
+5. npm run test:employee-list:cloud -- -e PROFILE=recovery
+6. npm run test:employee-list:cloud -- -e PROFILE=endurance
+7. npm run test:employee-list:cloud -- -e PROFILE=stress
 
 
