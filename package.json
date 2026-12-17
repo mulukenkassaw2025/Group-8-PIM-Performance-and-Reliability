@@ -7,8 +7,10 @@
     "test:login": "node scripts/run-k6.js tests/login/login-test.js",
     "test:add-employee": "node scripts/run-k6.js tests/add-employee/add-employee-test.js",
     "test:employee-list": "node scripts/run-k6.js tests/employee-list/employee-list-test.js",
+    "test:integrated": "node scripts/run-k6.js tests/integrated/integrated-test.js",
     "test:login:cloud": "node scripts/run-k6.js tests/login/login-test.js --cloud",
     "test:add-employee:cloud": "node scripts/run-k6.js tests/add-employee/add-employee-test.js --cloud",
-    "test:employee-list:cloud": "node scripts/run-k6.js tests/employee-list/employee-list-test.js --cloud"
+    "test:employee-list:cloud": "node scripts/run-k6.js tests/employee-list/employee-list-test.js --cloud",
+    "test:integrated:cloud": "node scripts/run-k6.js tests/integrated/integrated-test.js --cloud"
   }
 }

@@ -27,4 +27,10 @@
 6. npm run test:employee-list:cloud -- -e PROFILE=endurance
 7. npm run test:employee-list:cloud -- -e PROFILE=stress
 
+## Integrated
+
+
+1. npm run test:integrated:cloud -- -e PROFILE=read_intensive -e RUN_ID=I01
+2. npm run test:integrated:cloud -- -e PROFILE=write_intensive -e RUN_ID=I02
+
 
